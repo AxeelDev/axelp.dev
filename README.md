@@ -6,6 +6,7 @@ The site at [axelp.dev](https://axelp.dev). A quiet reading column on a forest b
 
 - **Home** brings together the introduction, selected work, recent writing, tools, and about text.
 - **Projects** shows larger pieces with screenshots, then a compact list of smaller ones. Each project has notes and links.
+- **Try** (`/try`) is a page to share on its own. It shows every project with a link you can open, then the retired and unfinished ones.
 - **Writing** is a set of posts. Drafts stay private until they are published.
 - **Uses** lists tools in groups, with a short note on each.
 - The **editor** is signed-in only. It updates projects, posts, tools, groups, and the profile, including Estonian and German versions.

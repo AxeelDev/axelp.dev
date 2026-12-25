@@ -10,5 +10,5 @@ export const metadata: Metadata = { title: "Sign in", robots: { index: false, fo
 export default async function LoginPage() {
   if (!isSupabaseConfigured()) return <SetupNotice />;
   if (await getAdmin()) redirect("/admin/projects");
-  return <main className="login-card"><Link className="wordmark" href="/" aria-label="Axel, home">ax.</Link><h1>Back to the editor.</h1><p>Sign in with your editor account.</p><LoginForm /></main>;
+  return <main className="login-card"><Link className="wordmark" href="/" aria-label="Axel, home">ax.</Link><h1>Sign in</h1><p>Use your editor account.</p><LoginForm /></main>;
 }

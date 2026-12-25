@@ -49,7 +49,7 @@ export const resourceConfig: Record<Collection, { title: string; singular: strin
     { key: "location", label: "Location", required: true, maxLength: 100 },
     { key: "headline", label: "Introduction headline", required: true, maxLength: 280 },
     { key: "introduction", label: "Introduction", type: "textarea", wide: true, maxLength: 1000 },
-    { key: "about", label: "Away from the screen", type: "markdown", wide: true },
+    { key: "about", label: "Outside work", type: "markdown", wide: true },
     { key: "github_url", label: "GitHub URL", type: "url" }, { key: "twitter_url", label: "X / Twitter URL", type: "url" },
   ], defaults: { name: "Axel Püss", first_name: "Axel", location: "Estonia", headline: "", introduction: "", about: "", github_url: null, twitter_url: null, translations: {} } },
 };

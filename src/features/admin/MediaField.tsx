@@ -16,7 +16,12 @@ export function MediaField({ id, value, onChange }: { id: string; value: string 
       const { error } = await client.storage.from("portfolio-media").upload(path, file, { contentType: file.type, cacheControl: "31536000", upsert: false });
       if (error) throw error;
       onChange(client.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl);
-    } catch { setError("Upload failed. Check your connection, editor access, and Storage setup."); }
+    } catch (cause) {
+      // Keep Supabase's own reason (bucket missing, policy, size…) so the fix is obvious.
+      const reason = cause instanceof Error && cause.message ? ` Storage said: ${cause.message}` : "";
+      console.error("Image upload failed", cause);
+      setError(`Upload failed. Check your connection, editor access, and Storage setup.${reason}`);
+    }
     finally { setUploading(false); if (input.current) input.current.value = ""; }
   }
   return <div className="media-field"><input id={id} value={value ?? ""} onChange={(event) => onChange(event.target.value || null)} placeholder="https://… or /image.webp" aria-describedby={`${id}-upload-help`} />
