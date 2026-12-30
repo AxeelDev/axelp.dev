@@ -3,7 +3,7 @@ export const stackIcons: Record<string, string> = {
   "Next.js": "nextdotjs", React: "react", TypeScript: "typescript", Astro: "astro", "Tailwind CSS": "tailwindcss",
   Supabase: "supabase", PostgreSQL: "postgresql", Postgres: "postgresql", Drizzle: "drizzle", "Better Auth": "betterauth",
   Stripe: "stripe", Cloudflare: "cloudflare", Vercel: "vercel", Resend: "resend", Godot: "godotengine",
-  "Unreal Engine 5": "unrealengine", "Unreal Engine": "unrealengine", "C++": "cplusplus",
+  "Unreal Engine 5": "unrealengine", "Unreal Engine": "unrealengine", "C++": "cplusplus", Unity: "unity",
   HTML: "html5", CSS: "css", JavaScript: "javascript", Python: "python",
 };
 

@@ -220,6 +220,24 @@ export const projectTranslations: Record<string, Translations> = {
       lessons: "Eine neue Version darf niemanden rauswerfen. Früher hat jeder Deploy alle mitten im Chat getrennt. Jetzt überstehen Chats eine verlorene Verbindung, und wer gerade redet, bleibt verbunden.\nÜber Meldungen entscheidet ein Mensch. Am Anfang haben Meldungen selbst gehandelt. Jetzt warten sie auf einem kleinen Dashboard auf einen Moderator.\nPrüf die Live-Seite nach jedem Deploy. Das macht ein Skript, denn was auf meinem Rechner läuft, kann mit 200 Leuten trotzdem scheitern.",
     },
   },
+  "birthday-funland": {
+    et: {
+      category: "Õudusmäng",
+      summary: "Esimeses isikus õudusmäng PS1 välimusega, tehtud 30 päevaga. On su 7. sünnipäev ja pallimeres on kloun.",
+      thumbnail_alt: "Birthday Funlandi sissepääs öösel, kloun seisab ukseavas",
+      gallery_alts: "Mängusaal masinate rea ja seinaääres olevate kraanamasinatega\nSünnipäevalaud just siis, kui isa küsib, kas muusika jäi seisma\nÜks väikestest mängudest, mida saab mänguautomaatidel mängida",
+      body: "## Mäng\n\nMängid Timothyt, kes sai just 7. Pere viib su Funlandi kooki sööma ja mängusaali mängima. Siis lähevad uksed lukku ja pallimerest ronib välja kloun.\n\nSa ei saa temaga võidelda, seega pead peitu minema, vaikselt olema ja asju viskama, et ta mujalt otsiks. Kui ta su kätte saab, viib ta sinu asemel kellegi su perest. Välja saab 5 viisil ja lõppe on 8. Mäng on itch.io-s tasuta.\n\n## Tegemine\n\nSee oli 30 päeva projekt, tehtud koos Big Bearded Studiosega. Rag juhib stuudiot ja ehitas mängu koos minuga, Dawn kirjutas loo ja Devan tegi veebidisaini.\n\nMängitavuse, kaardid ja mõistatused tegime Ragiga kahe peale. Lisaks tegin mina menüüd ja kasutajaliidese, 14 väikest mängu mänguautomaatidele, vahestseenid, lõpud ja treileri.",
+      lessons: "Peitumine peab tunduma aus. Varem leidis kloun mu laua alt üles isegi siis, kui jõudsin sinna enne, kui ta tuppa tuli. Nüüd leiab ta su ainult siis, kui on samas toas ja näeb sind peitu minemas.\nLihtne väljapääs teeb mängu lühikeseks. Alguses sai põgeneda ühe ööga. Nüüd on iga päästmine omaette väike mõistatus ja vajalikud esemed pole alati samas kohas.\nLase teistel varakult mängida. Meil oli 8 testijat ja üht neist lükkas kapiuks vahesse, kust ta enam välja ei saanud.",
+    },
+    de: {
+      category: "Horrorspiel",
+      summary: "Ein Horrorspiel aus der Ego-Perspektive im PS1-Look, in 30 Tagen gemacht. Es ist dein 7. Geburtstag, und im Bällebad ist ein Clown.",
+      thumbnail_alt: "Der Eingang von Birthday Funland bei Nacht, der Clown steht in der Tür",
+      gallery_alts: "Die Spielhalle mit einer Reihe Automaten und Greifautomaten an der Wand\nDer Geburtstagstisch, genau als Papa fragt, ob die Musik gerade aufgehört hat\nEins der kleinen Spiele, die man an den Automaten spielen kann",
+      body: "## Das Spiel\n\nDu spielst Timothy, der gerade 7 geworden ist. Deine Familie nimmt dich mit ins Funland, um Kuchen zu essen und in der Spielhalle zu spielen. Dann gehen die Türen zu, und ein Clown klettert aus dem Bällebad.\n\nDu kannst nicht gegen ihn kämpfen. Du musst dich verstecken, leise sein und Dinge werfen, damit er woanders sucht. Wenn er dich fängt, nimmt er stattdessen jemanden aus deiner Familie mit. Es gibt 5 Wege nach draußen und 8 Enden. Das Spiel ist kostenlos auf itch.io.\n\n## Wie es entstand\n\nDas war ein 30-Tage-Projekt mit Big Bearded Studios. Rag leitet das Studio und hat das Spiel mit mir gebaut, Dawn hat die Geschichte geschrieben und Devan hat das Webdesign gemacht.\n\nGameplay, Level und Rätsel haben Rag und ich zusammen gemacht. Von mir sind außerdem die Menüs und die Oberfläche, die 14 kleinen Spiele an den Automaten, die Zwischensequenzen, die Enden und der Trailer.",
+      lessons: "Verstecken muss sich fair anfühlen. Früher hat mich der Clown unter einem Tisch gefunden, auch wenn ich schon vor ihm im Raum war. Jetzt findet er dich nur, wenn er im selben Raum ist und sieht, wie du dich versteckst.\nEin leichter Weg nach draußen macht das Spiel kurz. Am Anfang konnte man in einer Nacht entkommen. Jetzt ist jede Rettung ein eigenes kleines Rätsel, und die Gegenstände liegen nicht immer am selben Ort.\nLass andere früh spielen. Wir hatten 8 Tester, und eine Spindtür hat einen davon in eine Lücke geschoben, aus der es keinen Weg mehr gab.",
+    },
+  },
 };
 
 export const postTranslations: Record<string, Translations> = {

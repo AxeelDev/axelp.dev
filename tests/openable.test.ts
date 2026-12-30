@@ -5,7 +5,7 @@ import { demoGroups, demoPosts, demoProjects, demoSettings, demoTools } from "..
 import { schemas } from "../src/features/content/validation";
 
 test("the try page offers projects with a real link, and not the ones that only have a video", () => {
-  assert.deepEqual(demoProjects.filter(canOpen).map((project) => project.slug), ["casfyre", "hi-stranger", "vaikusruum", "the-last-customer"]);
+  assert.deepEqual(demoProjects.filter(canOpen).map((project) => project.slug), ["casfyre", "hi-stranger", "birthday-funland", "vaikusruum", "the-last-customer"]);
 });
 
 test("the starter content fits the editor's own limits, translations included", () => {
