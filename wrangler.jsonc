@@ -12,6 +12,8 @@
   // Every domain the Worker answers on must be listed here: each deploy removes any that aren't.
   "routes": [
     { "pattern": "axelp.dev", "custom_domain": true },
+    // Opens the /try page; see the host rules in next.config.ts.
+    { "pattern": "try.axelp.dev", "custom_domain": true },
     { "pattern": "axeel.dev", "custom_domain": true }
   ],
   "workers_dev": false,
