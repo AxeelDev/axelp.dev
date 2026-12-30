@@ -1,11 +1,11 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { getProject, getProjects, getStackTools } from "@/features/content/repository";
 import { ProjectShot } from "@/features/projects/ProjectShot";
 import { ProjectGallery } from "@/features/projects/ProjectGallery";
-import { StackChips } from "@/features/projects/StackChips";
 import { getDictionary } from "@/lib/i18n/server";
 import { Markdown } from "@/components/Markdown";
 type Props = { params: Promise<{ slug: string }> };
@@ -26,19 +26,27 @@ export default async function ProjectPage({ params }: Props) {
   const index = projects.findIndex((item) => item.id === project.id);
   const lessons = project.lessons.split("\n").map((line) => line.trim()).filter(Boolean);
   const next = projects.length > 1 ? projects[(index + 1) % projects.length] : null;
+  const url = project.website_url;
+  const visit = url && (/steampowered/.test(url) ? t.projects.onSteam : /youtube/.test(url) ? t.projects.watch : t.projects.visit);
   return <article>
-    <Link prefetch className="back-link" href="/projects"><ArrowLeft size={14} />{t.projects.back}</Link>
-    <header className="page-intro detail-intro"><h1>{project.title}<span>.</span></h1><p>{project.summary}</p></header>
-    <figure className="detail-figure"><ProjectGallery labels={t.gallery} main={<ProjectShot project={project} placeholderLabel={t.projects.placeholderArt} priority />} images={[...(project.thumbnail_url ? [{ src: project.thumbnail_url, alt: project.thumbnail_alt || project.title }] : []), ...project.gallery]} caption={project.thumbnail_alt} /></figure>
-    <dl className="spec-sheet">
-      <div><dt>{t.projects.status}</dt><dd>{t.projects.statuses[project.status]}</dd></div>
-      <div><dt>{t.projects.whatItIs}</dt><dd>{project.category}</dd></div>
-      {project.period && <div><dt>{t.projects.when}</dt><dd>{project.period}</dd></div>}
-      {project.stack.length > 0 && <div className="spec-wide"><dt>{t.projects.builtWith}</dt><dd><StackChips items={project.stack} tools={tools} /></dd></div>}
-      {(project.website_url || project.source_url) && <div><dt>{t.projects.links}</dt><dd className="spec-links">{project.website_url && <a href={project.website_url} target="_blank" rel="noreferrer">{/steampowered/.test(project.website_url) ? t.projects.steam : /youtube/.test(project.website_url) ? t.projects.video : t.projects.visit}<ArrowUpRight size={13} aria-hidden="true" /></a>}{project.source_url && <a href={project.source_url} target="_blank" rel="noreferrer">{t.projects.source}<ArrowUpRight size={13} aria-hidden="true" /></a>}</dd></div>}
-    </dl>
-    <div className="article-body"><Markdown>{project.body}</Markdown></div>
-    {lessons.length > 0 && <section className="lessons" aria-labelledby="lessons-title"><h2 id="lessons-title">{t.projects.learned}</h2><ol>{lessons.map((lesson, i) => <li key={i}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><p>{lessonParts(lesson)}</p></li>)}</ol></section>}
-    {next && <Link prefetch className="next-project" href={`/projects/${next.slug}`}><span>{t.projects.next}</span><strong>{next.title}<ArrowRight size={22} aria-hidden="true" /></strong><em>{next.summary}</em></Link>}
+    <header className="page-intro margin-grid"><h1>{project.title}<span>.</span></h1><div><p className="lead">{project.summary}</p>
+      {(url || project.source_url) && <div className="actions">
+        {url && <a className="button button-primary" href={url} target="_blank" rel="noreferrer">{visit}<ArrowUpRight size={15} aria-hidden="true" /></a>}
+        {project.source_url && <a className="button" href={project.source_url} target="_blank" rel="noreferrer">{t.projects.source}<ArrowUpRight size={15} aria-hidden="true" /></a>}
+      </div>}</div></header>
+    <div className="detail margin-grid">
+      <figure className="detail-figure margin-content"><ProjectGallery labels={t.gallery} main={<ProjectShot project={project} placeholderLabel={t.projects.placeholderArt} priority />} images={[...(project.thumbnail_url ? [{ src: project.thumbnail_url, alt: project.thumbnail_alt || project.title }] : []), ...project.gallery]} /></figure>
+      <dl className="facts">
+        <div><dt>{t.projects.whatItIs}</dt><dd>{project.category}</dd></div>
+        {project.period && <div><dt>{t.projects.when}</dt><dd>{project.period}</dd></div>}
+        <div><dt>{t.projects.status}</dt><dd>{t.projects.statuses[project.status]}</dd></div>
+        {project.stack.length > 0 && <div><dt>{t.projects.builtWith}</dt><dd>{project.stack.map((item, i) => <Fragment key={item}>{i > 0 && ", "}{tools[item]?.url ? <a href={tools[item].url} target="_blank" rel="noreferrer">{item}</a> : item}</Fragment>)}</dd></div>}
+      </dl>
+      <div>
+        <Markdown>{project.body}</Markdown>
+        {lessons.length > 0 && <section className="lessons" aria-labelledby="lessons-title"><h2 id="lessons-title">{t.projects.learned}</h2><ul>{lessons.map((lesson, i) => <li key={i}>{lessonParts(lesson)}</li>)}</ul></section>}
+      </div>
+    </div>
+    {next && <div className="next-project margin-grid"><Link prefetch className="margin-content" href={`/projects/${next.slug}`}><span>{t.projects.next}</span><strong>{next.title}</strong></Link></div>}
   </article>;
 }

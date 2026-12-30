@@ -1,6 +1,5 @@
 "use client";
 import { useActionState, useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { sendMessage, type ContactState } from "./actions";
 
 export type ContactLabels = { message: string; placeholder: string; email: string; send: string; sending: string };
@@ -21,7 +20,7 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
     </div>
     <div className="contact-foot">
       {state.status === "error" ? <p className="contact-error" role="alert">{state.message}</p> : <span />}
-      <button className="button button-primary" type="submit" disabled={pending}>{pending ? labels.sending : labels.send}<ArrowRight size={15} aria-hidden="true" /></button>
+      <button className="button button-primary" type="submit" disabled={pending}>{pending ? labels.sending : labels.send}</button>
     </div>
     <input className="contact-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
     <input type="hidden" name="started" value={started} />
