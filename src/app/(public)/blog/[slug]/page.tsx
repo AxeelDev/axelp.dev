@@ -4,10 +4,13 @@ import { getPost } from "@/features/content/repository";
 import { Markdown } from "@/components/Markdown";
 import { formatDate, readingTime } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
+import { shareImage, shareTags } from "@/lib/share";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = await getPost((await params).slug);
-  return post ? { title: post.title, description: post.excerpt } : { title: (await getDictionary()).meta.postNotFound };
+  const [post, locale] = await Promise.all([getPost((await params).slug), getLocale()]);
+  if (!post) return { title: (await getDictionary()).meta.postNotFound };
+  const image = post.cover_url ? { url: post.cover_url, alt: post.cover_alt || post.title } : shareImage("/share/writing.jpg", post.title);
+  return { title: post.title, description: post.excerpt, ...shareTags({ title: post.title, description: post.excerpt, image, locale, publishedAt: post.published_at }) };
 }
 export default async function PostPage({ params }: Props) {
   const [post, t, locale] = await Promise.all([getPost((await params).slug), getDictionary(), getLocale()]); if (!post) notFound();

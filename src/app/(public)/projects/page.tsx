@@ -3,8 +3,13 @@ import Link from "next/link";
 import { Section } from "@/components/Section";
 import { getProjects } from "@/features/content/repository";
 import { ProjectList, splitProjects } from "@/features/projects/ProjectList";
-import { getDictionary } from "@/lib/i18n/server";
-export async function generateMetadata(): Promise<Metadata> { return { title: (await getDictionary()).meta.projects }; }
+import { getDictionary, getLocale } from "@/lib/i18n/server";
+import { shareImage, shareTags } from "@/lib/share";
+export async function generateMetadata(): Promise<Metadata> {
+  const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
+  const description = t.meta.projectsDescription;
+  return { title: t.meta.projects, description, ...shareTags({ title: t.projects.title, description, image: shareImage("/share/projects.jpg", t.projects.title), locale }) };
+}
 export default async function ProjectsPage() {
   const [projects, t] = await Promise.all([getProjects(), getDictionary()]);
   const { selected, small } = splitProjects(projects);

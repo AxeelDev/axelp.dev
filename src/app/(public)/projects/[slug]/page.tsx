@@ -6,7 +6,8 @@ import { ArrowUpRight } from "lucide-react";
 import { getProject, getProjects, getStackTools } from "@/features/content/repository";
 import { ProjectShot } from "@/features/projects/ProjectShot";
 import { ProjectGallery } from "@/features/projects/ProjectGallery";
-import { getDictionary } from "@/lib/i18n/server";
+import { getDictionary, getLocale } from "@/lib/i18n/server";
+import { projectShareImage, shareTags } from "@/lib/share";
 import { Markdown } from "@/components/Markdown";
 type Props = { params: Promise<{ slug: string }> };
 // The first sentence of a lesson reads as its headline.
@@ -16,8 +17,9 @@ function lessonParts(lesson: string) {
   return <><strong>{lesson.slice(0, split + 1)}</strong> {lesson.slice(split + 2)}</>;
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const project = await getProject((await params).slug);
-  return project ? { title: project.title, description: project.summary } : { title: (await getDictionary()).meta.projectNotFound };
+  const [project, locale] = await Promise.all([getProject((await params).slug), getLocale()]);
+  if (!project) return { title: (await getDictionary()).meta.projectNotFound };
+  return { title: project.title, description: project.summary, ...shareTags({ title: project.title, description: project.summary, image: projectShareImage(project), locale }) };
 }
 export default async function ProjectPage({ params }: Props) {
   const slug = (await params).slug;

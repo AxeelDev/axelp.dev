@@ -3,7 +3,7 @@ import type { Locale } from "./config";
 
 // Interface text for the public site. The editor stays in English.
 const en = {
-  meta: { title: "Axel Püss, developer", description: "Axel Püss makes websites, web apps and games in Estonia.", projects: "Projects", writing: "Writing", uses: "Uses", projectNotFound: "Project not found", postNotFound: "Post not found" },
+  meta: { title: "Axel, developer", description: "Axel makes websites, web apps and games in Estonia.", projects: "Projects", projectsDescription: "Websites, web apps and games by Axel.", writing: "Writing", uses: "Uses", projectNotFound: "Project not found", postNotFound: "Post not found" },
   nav: { home: "Axel, home", main: "Main navigation", work: "Work", writing: "Writing", uses: "Tools", language: "Language" },
   theme: { toLight: "Switch to light theme", toDark: "Switch to dark theme", change: "Change colour theme" },
   shell: { skip: "Skip to content", call: "I read every message. {em}", callEm: "Say hi.", callNote: "About work, a project or anything on this site.", localTime: "{location}, {time}", timeLabel: "Local time", colophon: "Next.js, Supabase & Cloudflare.", editor: "Editor" },
@@ -16,7 +16,7 @@ const en = {
     statuses: { active: "In progress", experiment: "Experiment", archived: "Finished" },
   },
   try: {
-    title: "Try my projects", intro: "These are all online, so you can open one and use it.", description: "Projects by Axel Püss that you can open and use right now.",
+    title: "Try my projects", intro: "These are all online, so you can open one and use it.", description: "Projects by Axel that you can open and use right now.",
     open: "Open {title}", steam: "See it on Steam", about: "About it", closed: "Not open right now", closedIntro: "Retired projects, and ones that aren’t ready yet.",
     states: { active: "Not ready yet", experiment: "Experiment", archived: "Retired" }, home: "Axel’s site", say: "Message me", link: "Try the ones that are online", empty: "Nothing is online right now.",
   },
@@ -34,7 +34,7 @@ const en = {
 export type Dictionary = typeof en;
 
 const et: Dictionary = {
-  meta: { title: "Axel Püss, arendaja", description: "Axel Püss teeb Eestis veebilehti, veebirakendusi ja mänge.", projects: "Projektid", writing: "Kirjutised", uses: "Tööriistad", projectNotFound: "Projekti ei leitud", postNotFound: "Postitust ei leitud" },
+  meta: { title: "Axel, arendaja", description: "Axel teeb Eestis veebilehti, veebirakendusi ja mänge.", projects: "Projektid", projectsDescription: "Axeli veebilehed, veebirakendused ja mängud.", writing: "Kirjutised", uses: "Tööriistad", projectNotFound: "Projekti ei leitud", postNotFound: "Postitust ei leitud" },
   nav: { home: "Axel, avaleht", main: "Peamenüü", work: "Tööd", writing: "Kirjutised", uses: "Tööriistad", language: "Keel" },
   theme: { toLight: "Lülitu heledale teemale", toDark: "Lülitu tumedale teemale", change: "Muuda värviteemat" },
   shell: { skip: "Liigu sisu juurde", call: "Loen iga sõnumit. {em}", callEm: "Kirjuta julgelt.", callNote: "Töö, mõne projekti või ükskõik mille kohta siin lehel.", localTime: "{location}, kell {time}", timeLabel: "Kohalik aeg", colophon: "Next.js, Supabase & Cloudflare.", editor: "Toimetaja" },
@@ -47,7 +47,7 @@ const et: Dictionary = {
     statuses: { active: "Töös", experiment: "Katsetus", archived: "Lõpetatud" },
   },
   try: {
-    title: "Proovi mu projekte", intro: "Need on kõik võrgus, nii et võid mõne avada ja seda kasutada.", description: "Axel Püssi projektid, mida saad kohe avada ja kasutada.",
+    title: "Proovi mu projekte", intro: "Need on kõik võrgus, nii et võid mõne avada ja seda kasutada.", description: "Axeli projektid, mida saad kohe avada ja kasutada.",
     open: "Ava {title}", steam: "Vaata Steamis", about: "Loe lähemalt", closed: "Praegu pole avatud", closedIntro: "Lõpetatud projektid ja need, mis pole veel valmis.",
     states: { active: "Pole veel valmis", experiment: "Katsetus", archived: "Lõpetatud" }, home: "Axeli leht", say: "Kirjuta mulle", link: "Proovi neid, mis on võrgus", empty: "Praegu pole midagi võrgus.",
   },
@@ -64,7 +64,7 @@ const et: Dictionary = {
 };
 
 const de: Dictionary = {
-  meta: { title: "Axel Püss, Entwickler", description: "Axel Püss macht in Estland Websites, Web-Apps und Spiele.", projects: "Projekte", writing: "Notizen", uses: "Werkzeuge", projectNotFound: "Projekt nicht gefunden", postNotFound: "Beitrag nicht gefunden" },
+  meta: { title: "Axel, Entwickler", description: "Axel macht in Estland Websites, Web-Apps und Spiele.", projects: "Projekte", projectsDescription: "Websites, Web-Apps und Spiele von Axel.", writing: "Notizen", uses: "Werkzeuge", projectNotFound: "Projekt nicht gefunden", postNotFound: "Beitrag nicht gefunden" },
   nav: { home: "Axel, Startseite", main: "Hauptnavigation", work: "Arbeiten", writing: "Notizen", uses: "Werkzeuge", language: "Sprache" },
   theme: { toLight: "Zum hellen Design wechseln", toDark: "Zum dunklen Design wechseln", change: "Farbschema ändern" },
   shell: { skip: "Zum Inhalt springen", call: "Ich lese jede Nachricht. {em}", callEm: "Schreib einfach.", callNote: "Über Arbeit, ein Projekt oder irgendetwas auf dieser Seite.", localTime: "{location}, {time} Uhr", timeLabel: "Ortszeit", colophon: "Next.js, Supabase & Cloudflare.", editor: "Editor" },
@@ -77,7 +77,7 @@ const de: Dictionary = {
     statuses: { active: "In Arbeit", experiment: "Experiment", archived: "Abgeschlossen" },
   },
   try: {
-    title: "Probier meine Projekte aus", intro: "Sie sind alle online, du kannst also eins öffnen und benutzen.", description: "Projekte von Axel Püss, die du jetzt öffnen und benutzen kannst.",
+    title: "Probier meine Projekte aus", intro: "Sie sind alle online, du kannst also eins öffnen und benutzen.", description: "Projekte von Axel, die du jetzt öffnen und benutzen kannst.",
     open: "{title} öffnen", steam: "Auf Steam ansehen", about: "Mehr dazu", closed: "Gerade nicht offen", closedIntro: "Eingestellte Projekte und solche, die noch nicht fertig sind.",
     states: { active: "Noch nicht fertig", experiment: "Experiment", archived: "Eingestellt" }, home: "Axels Seite", say: "Schreib mir", link: "Probier die aus, die online sind", empty: "Gerade ist nichts online.",
   },
