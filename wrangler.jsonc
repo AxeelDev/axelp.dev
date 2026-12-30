@@ -3,6 +3,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "axeel-dev",
   "main": ".open-next/worker.js",
+  // next-themes copies a function into the page as text. With names kept, it calls a helper the browser doesn't have.
+  "keep_names": false,
   "compatibility_date": "2026-09-27",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
