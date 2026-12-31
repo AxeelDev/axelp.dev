@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/InstantLink";
 import { getPosts, getProjects, getSettings, getToolGroups } from "@/features/content/repository";
 import { ProjectList, ProjectNames, splitProjects } from "@/features/projects/ProjectList";
 import { PostList } from "@/features/blog/PostList";
@@ -17,7 +17,7 @@ export default async function Home() {
       <div>
         <p className="lead">{settings.headline}</p>
         <p>{settings.introduction}</p>
-        <div className="actions"><Link className="button button-primary" href="/projects" prefetch>{t.home.seeWork}</Link><a className="button" href="#contact">{t.home.getInTouch}</a></div>
+        <div className="actions"><Link className="button button-primary" href="/projects">{t.home.seeWork}</Link><a className="button" href="#contact">{t.home.getInTouch}</a></div>
       </div>
     </section>
     <Section id="projects-title" title={t.home.madeTitle} href="/projects" label={t.home.allProjects}>

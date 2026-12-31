@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/InstantLink";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { getProject, getProjects, getStackTools } from "@/features/content/repository";
@@ -49,6 +49,6 @@ export default async function ProjectPage({ params }: Props) {
         {lessons.length > 0 && <section className="lessons" aria-labelledby="lessons-title"><h2 id="lessons-title">{t.projects.learned}</h2><ul>{lessons.map((lesson, i) => <li key={i}>{lessonParts(lesson)}</li>)}</ul></section>}
       </div>
     </div>
-    {next && <div className="next-project"><Link prefetch href={`/projects/${next.slug}`}><span>{t.projects.next}</span><strong>{next.title}</strong></Link></div>}
+    {next && <div className="next-project"><Link href={`/projects/${next.slug}`}><span>{t.projects.next}</span><strong>{next.title}</strong></Link></div>}
   </article>;
 }

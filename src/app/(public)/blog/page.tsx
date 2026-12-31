@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/InstantLink";
 import { getPosts } from "@/features/content/repository";
 import { PostList } from "@/features/blog/PostList";
 import { pageNumber } from "@/lib/format";
@@ -14,6 +14,6 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
   const page = pageNumber((await searchParams).page), size = 8;
   const [posts, t] = await Promise.all([getPosts(page, size), getDictionary()]);
   return <><header className="page-intro"><h1>{t.blog.title}<span>.</span></h1><div><p>{t.blog.intro}</p></div></header>
-    <div className="page-section"><div><PostList posts={posts.items} /><nav className="pagination" aria-label={t.blog.pages}>{page > 1 && <Link prefetch href={`/blog?page=${page - 1}`}>{t.blog.newer}</Link>}{posts.total > page * size && <Link prefetch href={`/blog?page=${page + 1}`}>{t.blog.older}</Link>}</nav></div></div>
+    <div className="page-section"><div><PostList posts={posts.items} /><nav className="pagination" aria-label={t.blog.pages}>{page > 1 && <Link href={`/blog?page=${page - 1}`}>{t.blog.newer}</Link>}{posts.total > page * size && <Link href={`/blog?page=${page + 1}`}>{t.blog.older}</Link>}</nav></div></div>
   </>;
 }
