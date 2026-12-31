@@ -12,7 +12,7 @@ export default async function Home() {
   const { selected, small } = splitProjects(projects);
   const [greetingBefore, greetingAfter] = t.home.greeting.split("{name}");
   return <>
-    <section className="intro margin-grid" aria-labelledby="intro-title">
+    <section className="intro" aria-labelledby="intro-title">
       <h1 id="intro-title">{greetingBefore}<em>{settings.first_name}</em>{greetingAfter}<span>.</span></h1>
       <div>
         <p className="lead">{settings.headline}</p>

@@ -31,13 +31,13 @@ export default async function ProjectPage({ params }: Props) {
   const url = project.website_url;
   const visit = url && (/steampowered/.test(url) ? t.projects.onSteam : /youtube/.test(url) ? t.projects.watch : t.projects.visit);
   return <article>
-    <header className="page-intro margin-grid"><h1>{project.title}<span>.</span></h1><div><p className="lead">{project.summary}</p>
+    <header className="page-intro"><h1>{project.title}<span>.</span></h1><div><p className="lead">{project.summary}</p>
       {(url || project.source_url) && <div className="actions">
         {url && <a className="button button-primary" href={url} target="_blank" rel="noreferrer">{visit}<ArrowUpRight size={15} aria-hidden="true" /></a>}
         {project.source_url && <a className="button" href={project.source_url} target="_blank" rel="noreferrer">{t.projects.source}<ArrowUpRight size={15} aria-hidden="true" /></a>}
       </div>}</div></header>
-    <div className="detail margin-grid">
-      <figure className="detail-figure margin-content"><ProjectGallery labels={t.gallery} main={<ProjectShot project={project} placeholderLabel={t.projects.placeholderArt} priority />} images={[...(project.thumbnail_url ? [{ src: project.thumbnail_url, alt: project.thumbnail_alt || project.title }] : []), ...project.gallery]} /></figure>
+    <div className="detail">
+      <figure className="detail-figure"><ProjectGallery labels={t.gallery} main={<ProjectShot project={project} placeholderLabel={t.projects.placeholderArt} priority />} images={[...(project.thumbnail_url ? [{ src: project.thumbnail_url, alt: project.thumbnail_alt || project.title }] : []), ...project.gallery]} /></figure>
       <dl className="facts">
         <div><dt>{t.projects.whatItIs}</dt><dd>{project.category}</dd></div>
         {project.period && <div><dt>{t.projects.when}</dt><dd>{project.period}</dd></div>}
@@ -49,6 +49,6 @@ export default async function ProjectPage({ params }: Props) {
         {lessons.length > 0 && <section className="lessons" aria-labelledby="lessons-title"><h2 id="lessons-title">{t.projects.learned}</h2><ul>{lessons.map((lesson, i) => <li key={i}>{lessonParts(lesson)}</li>)}</ul></section>}
       </div>
     </div>
-    {next && <div className="next-project margin-grid"><Link prefetch className="margin-content" href={`/projects/${next.slug}`}><span>{t.projects.next}</span><strong>{next.title}</strong></Link></div>}
+    {next && <div className="next-project"><Link prefetch href={`/projects/${next.slug}`}><span>{t.projects.next}</span><strong>{next.title}</strong></Link></div>}
   </article>;
 }

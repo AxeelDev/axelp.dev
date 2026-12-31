@@ -15,9 +15,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const [post, t, locale] = await Promise.all([getPost((await params).slug), getDictionary(), getLocale()]); if (!post) notFound();
   return <article>
-    <header className="page-intro margin-grid"><h1>{post.title}</h1><div><p className="lead">{post.excerpt}</p></div></header>
-    <div className="detail margin-grid">
-      {post.cover_url && <img className="article-cover margin-content" src={post.cover_url} alt={post.cover_alt} />}
+    <header className="page-intro"><h1>{post.title}</h1><div><p className="lead">{post.excerpt}</p></div></header>
+    <div className="detail">
+      {post.cover_url && <img className="article-cover" src={post.cover_url} alt={post.cover_alt} />}
       <div className="facts"><span>{formatDate(post.published_at, locale, t.blog.draft)}</span><span>{readingTime(post.body, t.blog.readingTime)}</span>{post.tags.length > 0 && <span>{post.tags.join(", ")}</span>}</div>
       <div><Markdown>{post.body}</Markdown></div>
     </div>

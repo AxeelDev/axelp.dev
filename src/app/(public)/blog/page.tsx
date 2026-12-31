@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function BlogPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const page = pageNumber((await searchParams).page), size = 8;
   const [posts, t] = await Promise.all([getPosts(page, size), getDictionary()]);
-  return <><header className="page-intro margin-grid"><h1>{t.blog.title}<span>.</span></h1><div><p>{t.blog.intro}</p></div></header>
-    <div className="page-section margin-grid"><div className="margin-content"><PostList posts={posts.items} /><nav className="pagination" aria-label={t.blog.pages}>{page > 1 && <Link prefetch href={`/blog?page=${page - 1}`}>{t.blog.newer}</Link>}{posts.total > page * size && <Link prefetch href={`/blog?page=${page + 1}`}>{t.blog.older}</Link>}</nav></div></div>
+  return <><header className="page-intro"><h1>{t.blog.title}<span>.</span></h1><div><p>{t.blog.intro}</p></div></header>
+    <div className="page-section"><div><PostList posts={posts.items} /><nav className="pagination" aria-label={t.blog.pages}>{page > 1 && <Link prefetch href={`/blog?page=${page - 1}`}>{t.blog.newer}</Link>}{posts.total > page * size && <Link prefetch href={`/blog?page=${page + 1}`}>{t.blog.older}</Link>}</nav></div></div>
   </>;
 }

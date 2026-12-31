@@ -10,5 +10,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export default async function UsesPage() {
   const [groups, t] = await Promise.all([getToolGroups(), getDictionary()]);
-  return <><header className="page-intro margin-grid"><h1>{t.uses.title}<span>.</span></h1><div><p>{t.uses.intro}</p></div></header><ToolGroups groups={groups} empty={t.uses.empty} /></>;
+  return <><header className="page-intro"><h1>{t.uses.title}<span>.</span></h1><div><p>{t.uses.intro}</p></div></header><ToolGroups groups={groups} empty={t.uses.empty} /></>;
 }

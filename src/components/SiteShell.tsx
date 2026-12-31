@@ -21,7 +21,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
     <a className="skip-link" href="#main">{t.shell.skip}</a><div className="paper"><div className="sheet">
     <Header locale={locale} labels={{ ...t.nav, theme: t.theme }} />
     <main id="main" className="main-content">{children}</main>
-    <footer className="site-footer margin-grid" id="contact"><div className="margin-content">
+    <footer className="site-footer" id="contact"><div>
       <p className="footer-call">{callBefore}<em>{t.shell.callEm}</em>{callAfter}</p>
       <p className="contact-note">{t.shell.callNote}</p>
       <ContactForm labels={{ message: t.contact.message, placeholder: t.contact.placeholder, email: t.contact.email, send: t.contact.send, sending: t.contact.sending }} />
